@@ -16,7 +16,7 @@ const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 before(async () => {
   proceso = spawn(process.execPath, ["node_modules/wrangler/bin/wrangler.js", "dev", "--port", String(PUERTO), "--persist-to", datos,
     // Una «hora» dura 6 segundos en las pruebas.
-    "--var", "JURISDICCION:", "--var", "SEGUNDOS_HORA:6", "--var", `LLAVE_ADMIN:${LLAVE_ADMIN}`], { stdio: "pipe" });
+    "--var", "JURISDICCION:", "--var", "REENVIO_ABUSO:", "--var", "SEGUNDOS_HORA:6", "--var", `LLAVE_ADMIN:${LLAVE_ADMIN}`], { stdio: "pipe" });
   let salida = "";
   proceso.stdout.on("data", (d) => { salida += d; });
   proceso.stderr.on("data", (d) => { salida += d; });

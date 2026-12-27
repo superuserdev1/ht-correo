@@ -60,13 +60,9 @@ Como nunca envía correo, añade este registro en **DNS** de `miotroemail.com` (
 
 ### 5. Recibe los avisos de abuso
 
-Otros servicios escriben a `abuse@` y `postmaster@`. Para recibirlos:
+Otros servicios escriben a `abuse@` y `postmaster@`. Se reenvían al correo de `REENVIO_ABUSO` (`contact@hardtocrack.com`), pero antes hay que confirmarlo: en **Email Routing → Destination addresses**, añádelo y abre el mensaje que te llega.
 
-1. En **Email Routing → Destination addresses**, añade tu correo y confirma el mensaje que te llega.
-2. Pon ese mismo correo en `REENVIO_ABUSO`, dentro de `wrangler.jsonc`.
-3. Ejecuta `npm run deploy`.
-
-Mientras esté vacío, lo que llegue a esas direcciones se rechaza.
+Mientras no esté confirmado, esos avisos fallan. Los correos temporales funcionan igual.
 
 ## Publicar desde GitHub, como las notas
 
@@ -93,7 +89,7 @@ Después de cambiar algo: `npm run deploy`.
 ### Activar la comprobación anti-bots
 
 1. En Cloudflare, **Turnstile → Add widget**, con el dominio `correo.hardtocrack.com`.
-2. Copia la clave pública (*Site Key*) en `TURNSTILE_CLAVE_WEB`.
+2. En `wrangler.jsonc`, dentro de `vars`, añade `"TURNSTILE_CLAVE_WEB": "tu-clave-publica",` con la *Site Key*.
 3. Guarda la secreta sin escribirla en ningún archivo: `npx wrangler secret put TURNSTILE_SECRETO`.
 4. `npm run deploy`.
 

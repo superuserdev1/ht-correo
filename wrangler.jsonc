@@ -45,9 +45,8 @@
     // "true" permite que Google muestre la herramienta.
     "INDEXAR": "false",
     // Correo VERIFICADO en Cloudflare que recibe lo enviado a abuse@ y postmaster@.
-    "REENVIO_ABUSO": "",
-    // Clave pública de Turnstile. Vacía = sin comprobación anti-bots.
-    "TURNSTILE_CLAVE_WEB": "",
+    "REENVIO_ABUSO": "contact@hardtocrack.com",
+    // Para activar la comprobación anti-bots, añade aquí "TURNSTILE_CLAVE_WEB" (ver README).
     // Los buzones se guardan y se ejecutan en la Unión Europea. En local se quita: el simulador no lo admite.
     "JURISDICCION": "eu"
   },
